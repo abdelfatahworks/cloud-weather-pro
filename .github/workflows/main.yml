@@ -1,0 +1,17 @@
+on:
+  push:
+    branches:
+      - main
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: "docker login"
+        run: docker login --username ${{ secrets.DOCKER_USERNAME }} --password ${{ secrets.DOCKER_PASSWORD }}
+
+      - name: "build image"
+        run: docker compose -d ${{ secrets.DOCKER_USERNAME }}/os
+
+      -name: "push to dockerhub"
+        run: docker push  ${{ secrets.DOCKER_USERNAME }}/os
