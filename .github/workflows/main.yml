@@ -15,5 +15,5 @@ jobs:
       - name: "build image"
         run: docker compose -d ${{ secrets.DOCKER_USERNAME }}/os
 
-      -name: "push to dockerhub"
+      - name: "push to dockerhub"
         run: docker push  ${{ secrets.DOCKER_USERNAME }}/os
