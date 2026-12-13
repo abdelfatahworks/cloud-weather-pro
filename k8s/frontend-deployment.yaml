@@ -13,7 +13,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: YOUR_DOCKERHUB_USERNAME/frontend:latest   # <-- غيّرها
+          image: abdelfatahb/frontend:tagname
           imagePullPolicy: Always
           ports:
             - containerPort: 80
