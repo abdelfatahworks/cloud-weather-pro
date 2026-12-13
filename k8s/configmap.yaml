@@ -1,0 +1,9 @@
+# إعدادات عادية (غير سرية)
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: weather-config
+data:
+  POSTGRES_DB: weatherdb
+  POSTGRES_USER: weatherapp
+  WEATHER_TIMEOUT_SECONDS: "8"

@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  labels: { app: backend }
+spec:
+  replicas: 3
+  selector:
+    matchLabels: { app: backend }
+  template:
+    metadata:
+      labels: { app: backend }
+    spec:
+      containers:
+        - name: backend
+          image: YOUR_DOCKERHUB_USERNAME/backend:latest   # <-- غيّرها
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 5000
+          env:
+            - name: POSTGRES_DB
+              valueFrom: { configMapKeyRef: { name: weather-config, key: POSTGRES_DB } }
+            - name: POSTGRES_USER
+              valueFrom: { configMapKeyRef: { name: weather-config, key: POSTGRES_USER } }
+            - name: WEATHER_TIMEOUT_SECONDS
+              valueFrom: { configMapKeyRef: { name: weather-config, key: WEATHER_TIMEOUT_SECONDS } }
+            - name: POSTGRES_PASSWORD
+              valueFrom: { secretKeyRef: { name: weather-secret, key: POSTGRES_PASSWORD } }
+            - name: DATABASE_URL   # لازم يجي بعد المتغيرات اللي بيستخدمها
+              value: "postgresql://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@db:5432/$(POSTGRES_DB)"
+          readinessProbe:
+            httpGet: { path: /api/health, port: 5000 }
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /api/health, port: 5000 }
+            initialDelaySeconds: 30
+            periodSeconds: 20
+            failureThreshold: 5
